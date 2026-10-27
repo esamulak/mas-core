@@ -13,11 +13,14 @@ group = 'pl.es8it.mas.core'
 version = '1.0-SNAPSHOT'
 
 repositories {
+    mavenLocal()
     mavenCentral()
 }
 
 dependencies {
     implementation platform('org.springframework.boot:spring-boot-dependencies:4.1.1')
+
+    api 'pl.es8it.mas.contract:mas-common-api:1.0.0'
 
     // Compile-time only dependencies so this project stays a lightweight library
     compileOnly 'org.springframework.boot:spring-boot-starter-web'

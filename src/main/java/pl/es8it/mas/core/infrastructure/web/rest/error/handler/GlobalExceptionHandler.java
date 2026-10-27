@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import pl.es8it.mas.contract.common.dto.ErrorResponseDTO;
 import pl.es8it.mas.core.infrastructure.error.MasTechnicalError;
 import pl.es8it.mas.core.infrastructure.web.rest.error.InternalServerErrorException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.InvalidDataException;
@@ -21,8 +22,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDTO> handleUnexpectedError(Exception ex) {
         log.error("Unhandled exception", ex);
+        MasTechnicalError error = MasTechnicalError.INTERNAL_SERVER_ERROR;
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ErrorResponseDTO(MasTechnicalError.INTERNAL_SERVER_ERROR));
+                .body(new ErrorResponseDTO(error.getErrorCode(), error.getErrorMessage()));
     }
 
     @ExceptionHandler({MasException.class, InternalServerErrorException.class})
@@ -51,6 +53,6 @@ public class GlobalExceptionHandler {
 
     private ResponseEntity<ErrorResponseDTO> response(HttpStatus status, MasException ex) {
         return ResponseEntity.status(status)
-                .body(new ErrorResponseDTO(ex));
+                .body(new ErrorResponseDTO(ex.getErrorCode(), ex.getErrorMessage()));
     }
 }
