@@ -5,6 +5,7 @@ dependencies {
     api project(':mas-core-domain')
 
     api 'pl.es8it.mas.contract:mas-common-api:1.0.0'
+    implementation 'org.springframework.boot:spring-boot-starter-restclient'
 
     // Compile-time only dependencies so this project stays a lightweight library
     compileOnly 'org.springframework.boot:spring-boot-starter-web'
