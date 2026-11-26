@@ -1,5 +1,5 @@
 dependencies {
-    implementation platform('pl.es8it.mas.bom:mas-bom:1.0.0')
+    implementation platform(project(':mas-bom'))
 
     implementation project(':mas-core-application')
     api project(':mas-core-domain')

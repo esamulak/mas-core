@@ -1,4 +1,4 @@
-subprojects {
+configure(subprojects - project(':mas-bom')) {
     apply plugin: 'java-library'
     apply plugin: 'maven-publish'
 

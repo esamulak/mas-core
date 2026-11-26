@@ -1,5 +1,6 @@
 rootProject.name = 'mas-core'
 
+include 'mas-bom'
 include 'mas-core-application'
 include 'mas-core-domain'
 include 'mas-core-infrastructure'

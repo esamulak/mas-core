@@ -13,6 +13,7 @@ Shared library for all MAS microservices.
 ## Project structure
 
 ```
+mas-bom/                                      # BOM of microservices
 mas-core-domain/                              # core of microservices domain
 mas-core-application/                         # core of microservices application
 mas-core-infrastructure/                      # core of microservices infrastructure
