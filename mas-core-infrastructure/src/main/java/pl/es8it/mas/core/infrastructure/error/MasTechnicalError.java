@@ -1,5 +1,7 @@
 package pl.es8it.mas.core.infrastructure.error;
 
+import pl.es8it.mas.core.domain.error.MasError;
+
 public enum MasTechnicalError implements MasError {
 
     INTERNAL_SERVER_ERROR("MASERR-0001T", "Internal server error"),
@@ -7,18 +9,18 @@ public enum MasTechnicalError implements MasError {
     SERVICE_TIMEOUT("MASERR-0003T", "Service timeout");
 
     private final String errorCode;
-    private final String errorMessage;
+    private final String defaultErrorMessage;
 
-    MasTechnicalError(String errorCode, String errorMessage) {
+    MasTechnicalError(String errorCode, String defaultErrorMessage) {
         this.errorCode = errorCode;
-        this.errorMessage = errorMessage;
+        this.defaultErrorMessage = defaultErrorMessage;
     }
 
     public String getErrorCode() {
         return errorCode;
     }
 
-    public String getErrorMessage() {
-        return errorMessage;
+    public String getDefaultErrorMessage() {
+        return defaultErrorMessage;
     }
 }

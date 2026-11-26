@@ -1,0 +1,22 @@
+dependencies {
+    implementation platform('pl.es8it.mas.bom:mas-bom:1.0.0')
+
+    implementation project(':mas-core-application')
+    api project(':mas-core-domain')
+
+    api 'pl.es8it.mas.contract:mas-common-api:1.0.0'
+
+    // Compile-time only dependencies so this project stays a lightweight library
+    compileOnly 'org.springframework.boot:spring-boot-starter-web'
+    compileOnly 'org.springframework.boot:spring-boot'
+    compileOnly 'jakarta.servlet:jakarta.servlet-api' // version managed by BOM
+    compileOnly 'org.slf4j:slf4j-api' // version managed by BOM
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

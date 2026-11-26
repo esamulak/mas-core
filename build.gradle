@@ -1,46 +1,26 @@
-plugins {
-    id 'java-library'
-    id 'maven-publish'
-}
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+    group = 'pl.es8it.mas.core'
+    version = '1.0-SNAPSHOT'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
     }
-}
 
-group = 'pl.es8it.mas.core'
-version = '1.0-SNAPSHOT'
+    repositories {
+        mavenLocal()
+        mavenCentral()
+    }
 
-repositories {
-    mavenLocal()
-    mavenCentral()
-}
-
-dependencies {
-    implementation platform('org.springframework.boot:spring-boot-dependencies:4.1.1')
-
-    api 'pl.es8it.mas.contract:mas-common-api:1.0.0'
-
-    // Compile-time only dependencies so this project stays a lightweight library
-    compileOnly 'org.springframework.boot:spring-boot-starter-web'
-    compileOnly 'org.springframework.boot:spring-boot'
-    compileOnly 'jakarta.servlet:jakarta.servlet-api' // version managed by BOM
-    compileOnly 'org.slf4j:slf4j-api' // version managed by BOM
-
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-
-test {
-    useJUnitPlatform()
-}
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                from components.java
+            }
         }
     }
 }
