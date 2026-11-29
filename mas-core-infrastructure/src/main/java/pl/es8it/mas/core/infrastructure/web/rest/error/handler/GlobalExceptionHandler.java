@@ -9,7 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
-import pl.es8it.mas.contract.common.dto.ErrorResponseDTO;
+import pl.es8it.mas.contract.core.dto.ErrorResponseDTO;
 import pl.es8it.mas.core.domain.error.MasBusinessError;
 import pl.es8it.mas.core.domain.exception.MasBusinessRuleViolationException;
 import pl.es8it.mas.core.domain.exception.MasException;
