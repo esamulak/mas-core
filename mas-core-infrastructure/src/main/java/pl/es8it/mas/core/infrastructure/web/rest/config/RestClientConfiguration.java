@@ -4,12 +4,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.web.client.RestClient;
-import pl.es8it.mas.core.domain.exception.MasBusinessRuleViolationException;
 import pl.es8it.mas.core.domain.exception.MasException;
-import pl.es8it.mas.core.domain.exception.MasInvalidDataException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasInternalServerException;
+import pl.es8it.mas.core.infrastructure.web.rest.error.MasInvalidDataException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceNotFoundException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceTimeoutException;
+import pl.es8it.mas.core.infrastructure.web.rest.error.MasUnprocessableContentException;
 
 import java.net.ConnectException;
 import java.net.NoRouteToHostException;
@@ -41,9 +41,9 @@ public class RestClientConfiguration {
     private static MasException toMasException(HttpStatusCode status) {
         return switch (status.value()) {
             case 400 -> new MasInvalidDataException();
+            case 422 -> new MasUnprocessableContentException();
             case 503 -> new MasServiceNotFoundException();
             case 408, 504 -> new MasServiceTimeoutException();
-            case 422 -> new MasBusinessRuleViolationException();
             default -> new MasInternalServerException();
         };
     }

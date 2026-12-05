@@ -2,8 +2,8 @@ package pl.es8it.mas.core.domain.error;
 
 public enum MasBusinessError implements MasError {
 
-    INVALID_DATA("MASERR-0001B", "Invalid data"),
-    BUSINESS_RULE_VIOLATION("MASERR-0002B", "Business rule violation");
+    DUPLICATED_DATA_ERROR("MASERR-0001B", "Duplicated data error"),
+    DATA_DO_NOT_EXIST_ERROR("MASERR-0002B", "Data does not exist error");
 
     private final String errorCode;
     private final String defaultErrorMessage;

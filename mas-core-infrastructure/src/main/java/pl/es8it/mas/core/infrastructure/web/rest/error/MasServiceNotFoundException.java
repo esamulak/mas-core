@@ -1,17 +1,17 @@
 package pl.es8it.mas.core.infrastructure.web.rest.error;
 
-import pl.es8it.mas.core.domain.exception.MasException;
 import pl.es8it.mas.core.infrastructure.error.MasTechnicalError;
+import pl.es8it.mas.core.infrastructure.exception.MasTechnicalException;
 
-public class MasServiceNotFoundException extends MasException {
+public final class MasServiceNotFoundException extends MasTechnicalException {
 
-    private static final MasTechnicalError ERROR = MasTechnicalError.SERVICE_NOT_FOUND;
+    private static final MasTechnicalError ERROR = MasTechnicalError.SERVICE_NOT_FOUND_ERROR;
 
     public MasServiceNotFoundException() {
         super(ERROR);
     }
 
     public MasServiceNotFoundException(String errorMessage) {
-        super(ERROR.getErrorCode(), errorMessage);
+        super(ERROR, errorMessage);
     }
 }

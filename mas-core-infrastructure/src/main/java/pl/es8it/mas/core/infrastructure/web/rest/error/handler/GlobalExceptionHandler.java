@@ -10,13 +10,14 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import pl.es8it.mas.contract.core.dto.ErrorResponseDTO;
-import pl.es8it.mas.core.domain.error.MasBusinessError;
-import pl.es8it.mas.core.domain.exception.MasBusinessRuleViolationException;
+import pl.es8it.mas.core.domain.exception.MasBusinessException;
 import pl.es8it.mas.core.domain.exception.MasException;
-import pl.es8it.mas.core.domain.exception.MasInvalidDataException;
 import pl.es8it.mas.core.infrastructure.error.MasTechnicalError;
+import pl.es8it.mas.core.infrastructure.exception.MasTechnicalException;
+import pl.es8it.mas.core.infrastructure.web.rest.error.MasInvalidDataException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceNotFoundException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceTimeoutException;
+import pl.es8it.mas.core.infrastructure.web.rest.error.MasUnprocessableContentException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -35,8 +36,8 @@ public class GlobalExceptionHandler {
             HttpMessageNotReadableException.class
     })
     public ResponseEntity<ErrorResponseDTO> handleValidationError(Exception ex) {
-        log.warn("{}: {}", MasBusinessError.INVALID_DATA.getErrorCode(), ex.getMessage());
-        return response(HttpStatus.BAD_REQUEST, MasBusinessError.INVALID_DATA.getErrorCode(), MasBusinessError.INVALID_DATA.getDefaultErrorMessage());
+        log.warn("{}: {}", MasTechnicalError.INVALID_DATA_ERROR.getErrorCode(), ex.getMessage());
+        return response(HttpStatus.BAD_REQUEST, MasTechnicalError.INVALID_DATA_ERROR.getErrorCode(), MasTechnicalError.INVALID_DATA_ERROR.getDefaultErrorMessage());
     }
 
     @ExceptionHandler(MasException.class)
@@ -44,14 +45,24 @@ public class GlobalExceptionHandler {
         return serverError(HttpStatus.INTERNAL_SERVER_ERROR, ex);
     }
 
-    @ExceptionHandler(MasBusinessRuleViolationException.class)
-    public ResponseEntity<ErrorResponseDTO> handleBusinessRuleViolation(MasBusinessRuleViolationException ex) {
+    @ExceptionHandler(MasBusinessException.class)
+    public ResponseEntity<ErrorResponseDTO> handleBusinessError(MasBusinessException ex) {
         return clientError(HttpStatus.UNPROCESSABLE_CONTENT, ex);
+    }
+
+    @ExceptionHandler(MasTechnicalException.class)
+    public ResponseEntity<ErrorResponseDTO> handleTechnicalError(MasTechnicalException ex) {
+        return serverError(HttpStatus.INTERNAL_SERVER_ERROR, ex);
     }
 
     @ExceptionHandler(MasInvalidDataException.class)
     public ResponseEntity<ErrorResponseDTO> handleInvalidData(MasInvalidDataException ex) {
         return clientError(HttpStatus.BAD_REQUEST, ex);
+    }
+
+    @ExceptionHandler(MasUnprocessableContentException.class)
+    public ResponseEntity<ErrorResponseDTO> handleUnprocessableContent(MasUnprocessableContentException ex) {
+        return clientError(HttpStatus.UNPROCESSABLE_CONTENT, ex);
     }
 
     @ExceptionHandler(MasServiceNotFoundException.class)

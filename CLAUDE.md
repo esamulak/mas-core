@@ -26,7 +26,11 @@ mas-core-infrastructure/                      # core of microservices infrastruc
 - Put business errors in `MasBusinessError` (domain) and technical errors in `MasTechnicalError` (infrastructure).
 - Exceptions are unchecked, extend `MasException`, start with `Mas` and end with `Exception`.
 - Put business exceptions in `domain/exception`, technical ones in `infrastructure/web/rest/error`.
-- Do not add business/technical base exception classes; a new case gets a new error code and its own exception.
+- Business exceptions extend abstract `MasBusinessException` (`domain/exception`).
+- Technical exceptions extend abstract `MasTechnicalException` (`infrastructure/exception`).
+- Subclasses of `MasBusinessException` and `MasTechnicalException` are `final`.
+- A new case gets a new error code and its own exception.
+- Error enum constants end with `_ERROR`.
 - Do not write comments in code, except `// TODO:`.
 - Do not concatenate strings with `+`.
 - Do not hard-code values that a contract or configuration provides.

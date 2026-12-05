@@ -1,9 +1,9 @@
 package pl.es8it.mas.core.infrastructure.web.rest.error;
 
-import pl.es8it.mas.core.domain.exception.MasException;
 import pl.es8it.mas.core.infrastructure.error.MasTechnicalError;
+import pl.es8it.mas.core.infrastructure.exception.MasTechnicalException;
 
-public class MasInternalServerException extends MasException {
+public final class MasInternalServerException extends MasTechnicalException {
 
     private static final MasTechnicalError ERROR = MasTechnicalError.INTERNAL_SERVER_ERROR;
 
@@ -12,6 +12,6 @@ public class MasInternalServerException extends MasException {
     }
 
     public MasInternalServerException(String errorMessage) {
-        super(ERROR.getErrorCode(), errorMessage);
+        super(ERROR, errorMessage);
     }
 }
