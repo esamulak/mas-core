@@ -12,13 +12,12 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import pl.es8it.mas.contract.core.dto.ErrorResponseDTO;
 import pl.es8it.mas.core.domain.exception.MasBusinessException;
-import pl.es8it.mas.core.domain.exception.MasException;
 import pl.es8it.mas.core.infrastructure.error.MasTechnicalError;
 import pl.es8it.mas.core.infrastructure.exception.MasTechnicalException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasInvalidDataException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasResourceNotFoundException;
-import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceNotFoundException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceTimeoutException;
+import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceUnavailableException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasUnprocessableContentException;
 
 @RestControllerAdvice
@@ -44,50 +43,45 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ErrorResponseDTO> handleNoResourceFound(NoResourceFoundException ex) {
-        return clientError(HttpStatus.NOT_FOUND, new MasResourceNotFoundException(ex.getMessage()));
-    }
-
-    @ExceptionHandler(MasException.class)
-    public ResponseEntity<ErrorResponseDTO> handleInternalServerError(MasException ex) {
-        return serverError(HttpStatus.INTERNAL_SERVER_ERROR, ex);
+        return technicalError(HttpStatus.NOT_FOUND, new MasResourceNotFoundException(ex.getMessage()));
     }
 
     @ExceptionHandler(MasBusinessException.class)
     public ResponseEntity<ErrorResponseDTO> handleBusinessError(MasBusinessException ex) {
-        return clientError(HttpStatus.UNPROCESSABLE_CONTENT, ex);
+        return businessError(HttpStatus.UNPROCESSABLE_CONTENT, ex);
     }
 
     @ExceptionHandler(MasTechnicalException.class)
     public ResponseEntity<ErrorResponseDTO> handleTechnicalError(MasTechnicalException ex) {
-        return serverError(HttpStatus.INTERNAL_SERVER_ERROR, ex);
+        return technicalError(HttpStatus.INTERNAL_SERVER_ERROR, ex);
     }
 
     @ExceptionHandler(MasInvalidDataException.class)
     public ResponseEntity<ErrorResponseDTO> handleInvalidData(MasInvalidDataException ex) {
-        return clientError(HttpStatus.BAD_REQUEST, ex);
+        return technicalError(HttpStatus.BAD_REQUEST, ex);
     }
 
     @ExceptionHandler(MasUnprocessableContentException.class)
     public ResponseEntity<ErrorResponseDTO> handleUnprocessableContent(MasUnprocessableContentException ex) {
-        return clientError(HttpStatus.UNPROCESSABLE_CONTENT, ex);
+        return technicalError(HttpStatus.UNPROCESSABLE_CONTENT, ex);
     }
 
-    @ExceptionHandler(MasServiceNotFoundException.class)
-    public ResponseEntity<ErrorResponseDTO> handleServiceNotFound(MasServiceNotFoundException ex) {
-        return serverError(HttpStatus.SERVICE_UNAVAILABLE, ex);
+    @ExceptionHandler(MasServiceUnavailableException.class)
+    public ResponseEntity<ErrorResponseDTO> handleServiceUnavailable(MasServiceUnavailableException ex) {
+        return technicalError(HttpStatus.SERVICE_UNAVAILABLE, ex);
     }
 
     @ExceptionHandler(MasServiceTimeoutException.class)
     public ResponseEntity<ErrorResponseDTO> handleServiceTimeout(MasServiceTimeoutException ex) {
-        return serverError(HttpStatus.GATEWAY_TIMEOUT, ex);
+        return technicalError(HttpStatus.GATEWAY_TIMEOUT, ex);
     }
 
-    private ResponseEntity<ErrorResponseDTO> clientError(HttpStatus status, MasException ex) {
+    private ResponseEntity<ErrorResponseDTO> businessError(HttpStatus status, MasBusinessException ex) {
         log.warn("{}: {}", ex.getErrorCode(), ex.getErrorMessage());
         return response(status, ex.getErrorCode(), ex.getErrorMessage());
     }
 
-    private ResponseEntity<ErrorResponseDTO> serverError(HttpStatus status, MasException ex) {
+    private ResponseEntity<ErrorResponseDTO> technicalError(HttpStatus status, MasTechnicalException ex) {
         log.error("{}: {}", ex.getErrorCode(), ex.getErrorMessage(), ex);
         return response(status, ex.getErrorCode(), ex.getErrorMessage());
     }
