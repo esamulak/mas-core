@@ -8,7 +8,8 @@ public enum MasTechnicalError implements MasError {
     SERVICE_NOT_FOUND_ERROR("MASERR-0002T", "Service not found"),
     SERVICE_TIMEOUT_ERROR("MASERR-0003T", "Service timeout"),
     INVALID_DATA_ERROR("MASERR-0004T", "Invalid data"),
-    UNPROCESSABLE_CONTENT_ERROR("MASERR-0005T", "Unprocessable content");
+    UNPROCESSABLE_CONTENT_ERROR("MASERR-0005T", "Unprocessable content"),
+    RESOURCE_NOT_FOUND_ERROR("MASERR-0006T", "Resource not found");
 
     private final String errorCode;
     private final String defaultErrorMessage;

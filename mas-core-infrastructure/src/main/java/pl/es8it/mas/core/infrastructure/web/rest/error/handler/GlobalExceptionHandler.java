@@ -9,12 +9,14 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import pl.es8it.mas.contract.core.dto.ErrorResponseDTO;
 import pl.es8it.mas.core.domain.exception.MasBusinessException;
 import pl.es8it.mas.core.domain.exception.MasException;
 import pl.es8it.mas.core.infrastructure.error.MasTechnicalError;
 import pl.es8it.mas.core.infrastructure.exception.MasTechnicalException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasInvalidDataException;
+import pl.es8it.mas.core.infrastructure.web.rest.error.MasResourceNotFoundException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceNotFoundException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceTimeoutException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasUnprocessableContentException;
@@ -38,6 +40,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponseDTO> handleValidationError(Exception ex) {
         log.warn("{}: {}", MasTechnicalError.INVALID_DATA_ERROR.getErrorCode(), ex.getMessage());
         return response(HttpStatus.BAD_REQUEST, MasTechnicalError.INVALID_DATA_ERROR.getErrorCode(), MasTechnicalError.INVALID_DATA_ERROR.getDefaultErrorMessage());
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponseDTO> handleNoResourceFound(NoResourceFoundException ex) {
+        return clientError(HttpStatus.NOT_FOUND, new MasResourceNotFoundException(ex.getMessage()));
     }
 
     @ExceptionHandler(MasException.class)
