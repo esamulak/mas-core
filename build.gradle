@@ -1,0 +1,26 @@
+configure(subprojects - project(':mas-bom')) {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+
+    group = 'pl.es8it.mas.core'
+    version = '1.0-SNAPSHOT'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+    }
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+    }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                from components.java
+            }
+        }
+    }
+}
